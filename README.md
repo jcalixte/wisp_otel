@@ -86,8 +86,8 @@ The SDK reads the standard environment variables:
 | `OTEL_EXPORTER_OTLP_HEADERS` | `Authorization=Basic dXNlcjp0b2tlbg==` |
 
 Write the header with a literal space after `Basic`. The Erlang SDK does
-not URL-decode `OTEL_EXPORTER_OTLP_HEADERS`, so `Basic%20…` is sent as is
-and the backend answers 401.
+not URL-decode `OTEL_EXPORTER_OTLP_HEADERS`, so `Basic%20dXNlcjp0b2tlbg==`
+is sent as is and the backend answers 401.
 
 With `OTEL_TRACES_EXPORTER=none`, `trace` still runs the handler and
 returns its response; no span leaves the app.

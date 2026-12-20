@@ -1,8 +1,8 @@
 -module(apoena_otel_ffi).
 -export([run/2, reraise/1]).
 
-%% Gleam's exception.rescue drops the stacktrace, which is what makes the
-%% span's exception event useful.
+%% Gleam's exception.rescue drops the stack trace, and the span's exception
+%% event needs it.
 run(Handler, SpanCtx) ->
     try
         {ok, Handler()}

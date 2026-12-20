@@ -47,7 +47,7 @@ pub fn trace(
       }
     }
   }
-  // The span has ended by now.
+  // Raised after the span callback returns, so the span is already ended.
   case outcome {
     Ok(response) -> response
     Error(crash) -> reraise(crash)
