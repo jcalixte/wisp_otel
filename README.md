@@ -1,7 +1,7 @@
-# apoena_otel
+# wisp_otel
 
-[![Package Version](https://img.shields.io/hexpm/v/apoena_otel)](https://hex.pm/packages/apoena_otel)
-[![Hex Docs](https://img.shields.io/badge/hex-docs-ffaff3)](https://hexdocs.pm/apoena_otel/)
+[![Package Version](https://img.shields.io/hexpm/v/wisp_otel)](https://hex.pm/packages/wisp_otel)
+[![Hex Docs](https://img.shields.io/badge/hex-docs-ffaff3)](https://hexdocs.pm/wisp_otel/)
 
 OpenTelemetry server spans for [wisp](https://hexdocs.pm/wisp/) handlers on
 Erlang. `trace` wraps a request in a span named `METHOD route`, with the
@@ -14,7 +14,7 @@ It is built on [glotel](https://hexdocs.pm/glotel/) and the OpenTelemetry
 Erlang SDK, which export the spans over OTLP.
 
 ```sh
-gleam add apoena_otel
+gleam add wisp_otel
 ```
 
 Your app must start the SDK. Add this to its `gleam.toml`:
@@ -27,8 +27,8 @@ extra_applications = ["opentelemetry_exporter", "opentelemetry"]
 ## Usage
 
 ```gleam
-import apoena/otel
 import wisp.{type Request, type Response}
+import wisp_otel
 
 pub fn handle(req: Request) -> Response {
   use <- wisp.log_request(req)
@@ -48,7 +48,7 @@ pub fn handle(req: Request) -> Response {
 fn trace(req: Request, handler: fn() -> Response) -> Response {
   case wisp.path_segments(req) {
     ["api", "health"] -> handler()
-    ["api", ..] as segments -> otel.trace(req, route(segments), handler)
+    ["api", ..] as segments -> wisp_otel.trace(req, route(segments), handler)
     _ -> handler()
   }
 }

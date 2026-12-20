@@ -1,4 +1,4 @@
--module(apoena_otel_ffi).
+-module(wisp_otel_ffi).
 -export([run/2, reraise/1]).
 
 %% Gleam's exception.rescue drops the stack trace, and the span's exception

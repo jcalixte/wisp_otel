@@ -1,9 +1,9 @@
-name = "apoena_otel"
+name = "wisp_otel"
 version = "1.0.0"
 description = "OpenTelemetry server spans for wisp handlers, with the crash and its stack trace on the span. Built on glotel."
 licences = ["MIT"]
-repository = { type = "github", user = "jcalixte", repo = "otel" }
-links = [{ title = "Gitea", href = "https://git.apoena.dev/julien/otel" }]
+repository = { type = "github", user = "jcalixte", repo = "wisp_otel" }
+links = [{ title = "Gitea", href = "https://git.apoena.dev/julien/wisp_otel" }]
 target = "erlang"
 gleam = ">= 1.12.0"
 

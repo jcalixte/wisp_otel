@@ -54,10 +54,10 @@ pub fn trace(
   }
 }
 
-@external(erlang, "apoena_otel_ffi", "run")
+@external(erlang, "wisp_otel_ffi", "run")
 fn run(handler: fn() -> Response, span: SpanContext) -> Result(Response, Crash)
 
-@external(erlang, "apoena_otel_ffi", "reraise")
+@external(erlang, "wisp_otel_ffi", "reraise")
 fn reraise(crash: Crash) -> a
 
 @external(erlang, "otel_span", "set_attribute")
